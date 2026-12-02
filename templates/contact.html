@@ -3,5 +3,19 @@
 {% block content %}
  <h1> this is the contact page </h1>
  <h2> welcome to you all </h2>
+<form action="/contact">
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="username" placeholder="Enter your name">
 
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="useremail" placeholder="Enter your mail" >
+
+        <label for="usermessage">Message:</label>
+        <textarea id="message" name="usermessage" placeholder="Enter your message"></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </div>
+</form>
  {% endblock %}
