@@ -14,10 +14,21 @@ def about():
 @app.route('/contact',methods=['GET','POST'])
 def contact():
     if request.method == 'POST':
-        name = request.form.get('username')
-        email= request.form.get('useremail')
-        message = request.form.get('usermessage')
-        return render_template('contact.html',name=name,email=email)
+        name = request.form.get('username',"").strip()
+        email= request.form.get('useremail',"").strip()
+        age = request.form.get('age',"").strip()
+
+        if not name:
+            return "Please enter your name"
+        if not email:
+            return "Please enter your email"
+        if not age :
+            return "Please enter your age"
+        if not age.digit():
+            return "please enter valid age"
+        
+        
+        
     return render_template('contact.html')
 
 @app.route('/search')
