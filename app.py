@@ -5,9 +5,9 @@ app  = Flask(__name__)
 
 @app.route('/')
 def home():    
-    is_logged_in =False
-    marks = 65
-    return render_template('index.html', is_logged_in=is_logged_in, marks = marks) 
+    names  = ['Sangamesh', 'Rohit', 'Ramesh', 'Suresh']
+    student = {'name': 'John', 'age': 20, 'city': 'New York', 'hobbies': ['reading', 'traveling', 'swimming']}
+    return render_template('index.html', names=names, student=student)
 
 
 if __name__ == '__main__':
