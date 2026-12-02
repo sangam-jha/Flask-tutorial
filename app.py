@@ -4,11 +4,10 @@ from flask import Flask , request, render_template
 app  = Flask(__name__)
 
 @app.route('/')
-def index():    
-    name = "mohit kumar"
-    age=45
-    city="delhi"
-    return render_template('index.html', name=name, age=age, city=city)
+def home():    
+    is_logged_in =False
+    marks = 65
+    return render_template('index.html', is_logged_in=is_logged_in, marks = marks) 
 
 
 if __name__ == '__main__':
