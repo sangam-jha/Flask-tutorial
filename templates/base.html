@@ -7,11 +7,8 @@
 <header> 
     <h1> Sangam jha </h1>
 <hr>
-        <nav>
-            <a href="/"> Home  </a>
-            <a href="/about"> About  </a>
-            <a href="/contact"> Contact  </a>
-        </nav>
+{% include "components/navbar.html" %}
+        
  </header>
 
 {% block content %}
@@ -20,8 +17,8 @@
 
 
 <hr>
-<footer> 
-    <h2> this is my footer </h2>
-</footer>
+
+
+{% include "components/footer.html" %}
  </body>
 </html>
