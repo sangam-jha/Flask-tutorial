@@ -1,7 +1,11 @@
-from flask import Flask , request, render_template , redirect , url_for
+from flask import Flask , request, render_template , redirect , url_for, flash
 
 
 app  = Flask(__name__)
+
+app.secret_key = "change-in-production"
+
+
 
 @app.route('/')
 def home():    
@@ -19,15 +23,22 @@ def contact():
         age = request.form.get('age',"").strip()
 
         if not name:
-            return "Please enter your name"
+            flash("name is requeired ", "danger")
+            return redirect(url_for('contact'))
         if not email:
-            return "Please enter your email"
+            flash("email is required ", "danger")
+            return redirect(url_for('contact'))
         if not age :
-            return "Please enter your age"
+            flash("age is required ", "danger")
+            return redirect(url_for('contact'))
         if not age.isdigit():
-            return "please enter valid age"
-        age = int(age)
-        return redirect(url_for('success'))
+            flash("please enter a valid age", "danger")
+            return redirect(url_for('contact'))
+        # age = int(age)
+        flash("registration successfful", "success")
+
+
+        # return redirect(url_for('success'))
         
         
         
