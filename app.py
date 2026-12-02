@@ -1,9 +1,13 @@
 from flask import Flask , request, render_template , redirect , url_for, flash,session
-
+import os
 
 app  = Flask(__name__)
 
 app.secret_key = "change-in-production-this-tis"
+
+UPLOAD_FOLDER = "uploads"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
 
 @app.route('/login')
 def login():
@@ -21,6 +25,24 @@ def dashboard():
 def logout():
     session.pop("username",None)
     return " logout successfull "
+
+
+@app.route('/upload',methods=['POST','GET'])
+def upload():
+    if request.method == "POST":
+        file   = request.files.get('file')
+        if not file:
+            return "please select a file to upload "
+        if file.filename == "":
+            return "please select a file to upload "
+        # save the file to a desired location
+        file.save(os.path.join(UPLOAD_FOLDER,file.filename))
+
+        return f"file {file.filename} uploaded successfully"
+    return render_template('upload.html')
+
+
+
 
 
 @app.errorhandler(404)
