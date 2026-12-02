@@ -1,4 +1,4 @@
-from flask import Flask , request, render_template
+from flask import Flask , request, render_template , redirect , url_for
 
 
 app  = Flask(__name__)
@@ -24,8 +24,10 @@ def contact():
             return "Please enter your email"
         if not age :
             return "Please enter your age"
-        if not age.digit():
+        if not age.isdigit():
             return "please enter valid age"
+        age = int(age)
+        return redirect(url_for('success'))
         
         
         
@@ -35,6 +37,11 @@ def contact():
 def search():
     query  = request.args.get('query')
     return f"you searched for : {query}"
+
+@app.route('/reg-route-success')
+def success():
+    return "registeation sucessfull"
+
 
 
 if __name__ == '__main__':
