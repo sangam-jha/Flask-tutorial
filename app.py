@@ -5,9 +5,16 @@ app  = Flask(__name__)
 
 @app.route('/')
 def home():    
-    names  = ['Sangamesh', 'Rohit', 'Ramesh', 'Suresh']
-    student = {'name': 'John', 'age': 20, 'city': 'New York', 'hobbies': ['reading', 'traveling', 'swimming']}
-    return render_template('index.html', names=names, student=student)
+    return render_template('index.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
+
 
 
 if __name__ == '__main__':

@@ -1,23 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-   <title>My First Web Page</title>
-</head>
-<body>
- <h1>Hello </h1>
- {% for item in names %}
- <ul>
-    <li> {{loop.index}} {{ item }}</li>
- </ul>
+{% extends "base.html" %}
 
+{% block content %}
+ <h1> this is the home page </h1>
+ <h2> welcome to you all </h2>
 
- 
- {% endfor %}
-
- {% for key,value in student.items()%}
-    <ul>
-        <li> {{key}} : {{value}}</li>
-    </ul>
- {% endfor %}   
-</body>
-</html>
+ {% endblock %}
