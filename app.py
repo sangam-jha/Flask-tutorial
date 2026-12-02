@@ -1,18 +1,25 @@
 from flask import Flask , request, render_template , redirect , url_for, flash,session
 import os
 
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
+
+
 app  = Flask(__name__)
 
-app.secret_key = "change-in-production-this-tis"
+app.secret_key = os.getenv("SECRET_KEY")
 
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
+appname = os.getenv("APP_NAME")
 
 @app.route('/login')
 def login():
     session['user'] = "sangam"
-    return "Login successfull "
+    return f"Login successfull  {appname}" 
 
 @app.route('/dashboard')
 def dashboard():
