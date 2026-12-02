@@ -1,6 +1,8 @@
 <html>
  <head>
     <title> base html </title>
+    <!-- <link rel="stylesheet" href="/static/css/style.css">   this is not the recomemend approach  -->
+     <link rel="stylesheet" href="{{ url_for('static', filename = "css/style.css")}}" >
  </head>
 
  <body>
