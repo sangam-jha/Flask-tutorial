@@ -1,9 +1,27 @@
-from flask import Flask , request, render_template , redirect , url_for, flash
+from flask import Flask , request, render_template , redirect , url_for, flash,session
 
 
 app  = Flask(__name__)
 
-app.secret_key = "change-in-production"
+app.secret_key = "change-in-production-this-tis"
+
+@app.route('/login')
+def login():
+    session['user'] = "sangam"
+    return "Login successfull "
+
+@app.route('/dashboard')
+def dashboard():
+    username = session.get('user')
+    if not username:
+        return "please login first "
+    return f"Welcome, {username}!"
+
+@app.route('/logout')
+def logout():
+    session.pop("username",None)
+    return " logout successfull "
+
 
 @app.errorhandler(404)
 def page_not_found(error):
