@@ -5,7 +5,7 @@ app  = Flask(__name__)
 
 @app.route('/')
 def index():    
-    name = "mohit"
+    name = "mohit kumar"
     age=45
     city="delhi"
     return render_template('index.html', name=name, age=age, city=city)
