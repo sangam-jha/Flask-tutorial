@@ -11,10 +11,19 @@ def home():
 def about():
     return render_template('about.html')
 
-@app.route('/contact')
+@app.route('/contact',methods=['GET','POST'])
 def contact():
+    if request.method == 'POST':
+        name = request.form.get('username')
+        email= request.form.get('useremail')
+        message = request.form.get('usermessage')
+        return render_template('contact.html',name=name,email=email)
     return render_template('contact.html')
 
+@app.route('/search')
+def search():
+    query  = request.args.get('query')
+    return f"you searched for : {query}"
 
 
 if __name__ == '__main__':

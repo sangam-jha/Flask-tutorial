@@ -3,7 +3,7 @@
 {% block content %}
  <h1> this is the contact page </h1>
  <h2> welcome to you all </h2>
-<form action="/contact">
+<form action="/contact" method="POST">
     <div>
         <label for="name">Name:</label>
         <input type="text" id="name" name="username" placeholder="Enter your name">
@@ -16,6 +16,11 @@
 
         <button type="submit">Send Message</button>
 
+    </div>
+    <div>
+        {{name}}
+        {{email}}
+        
     </div>
 </form>
  {% endblock %}
